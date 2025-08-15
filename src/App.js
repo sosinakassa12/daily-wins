@@ -3,31 +3,26 @@ import logo from './logo.svg';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import WinInput from './components/WinInput';
+import WinList from './components/WinList';
 import {Container} from 'reactstrap';
 import './App.css';
 
 function App() {
   const [wins, setWins] = useState([]);
 
-  const addWin = (win) => {
-    setWins([...wins, win]);
-  };
+  const addWin = (newWin) => setWins((prev) => [...prev, newWin]);
+  const removeWin = (index) => setWins((prev) => prev.filter((_, i) => i !== index));
+  const onEdit = (index, newWin) => setWins((prev) => prev.map((w, i) => i === index ? newWin : w));
 
   return (    
     <div className="App">
       <Header />
-      <main style={{ maxWidth: 700, margin: "2rem auto", padding: "0 1rem" }}>
+      <main className="main-content">
         <WinInput onAddWin={addWin} />
-        <ul style={{ listStyle: "none", padding: 0, marginTop: "1rem" }}>
-          {wins.map((w, i) => (
-            <li key={i} style={{
-              background:"#1c1c1f", color:"#eee", border:"1px solid #ffaa66",
-              borderRadius:12, padding:"0.8rem 1rem", marginBottom:"0.6rem"
-            }}>
-              {w}
-            </li>
-          ))}
-        </ul>
+        
+         <WinList wins={wins} onEdit={onEdit} onRemove={removeWin} /> 
+
+
       </main>
       <Footer />
       </div>    

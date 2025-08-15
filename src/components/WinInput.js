@@ -1,14 +1,14 @@
 import react, { useState } from "react";
 
 import '../App.css';
-const WinInput = ({onAddWin}) => {
-    const [win, setWin] = useState("");
-
+const WinInput = ({onAddWin}) => {// <-- receive the function as a PROP
+    const [win, setWin] = useState("");// local state for the input field
+    console.log(onAddWin);
     const handleSubmit = (e) => {
         e.preventDefault();
         if (win.trim()) {
             onAddWin(win);
-            setWin("");
+            setWin("");// clear local input
         }
     };
 

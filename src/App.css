@@ -76,14 +76,14 @@
   margin: 2rem auto;
   padding: 1.5rem;
   max-width: 500px;
-  background: #fff6e9;
+  background: #1e2a38;
   border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px rgba(30, 42, 56, 0.1);
 }
 
 .win-input h2 {
   font-size: 1.8rem;
-  color: #ff914d;
+  color: #ffffff;
   margin-bottom: 1rem;
   font-weight: bold;
 }
@@ -98,19 +98,19 @@
   flex: 1;
   padding: 0.8rem;
   border-radius: 10px;
-  border: 2px solid #ffbd59;
+  border: 2px solid #4dd0e1;
   font-size: 1rem;
   transition: 0.3s ease;
 }
 
 .win-input input:focus {
-  border-color: #ff914d;
+  border-color: #4dd0e1;
   outline: none;
   box-shadow: 0 0 5px rgba(255, 145, 77, 0.5);
 }
 
 .win-input button {
-  background: #ff914d;
+  background: #4dd0e1;
   color: white;
   border: none;
   padding: 0.8rem 1.2rem;
@@ -121,8 +121,44 @@
 }
 
 .win-input button:hover {
-  background: #ff7a2d;
+  background: #b2ebf2;
   transform: scale(1.05);
+}
+
+.main-content {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.win-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.5rem;
+}
+
+.win-item {
+  background: #1e2a38;
+  border: 1px solid #4dd0e1;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #eee;
+}
+
+.remove-win {
+  background: none;
+  border: none;
+  color: #ff6666;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.remove-win:hover {
+  color: #ff3333;
 }
 
 
