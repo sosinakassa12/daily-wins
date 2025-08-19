@@ -1,31 +1,33 @@
-import React, {useState} from 'react';
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import Home from './pages/Home';
+import History from './pages/History';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import WinInput from './components/WinInput';
-import WinList from './components/WinList';
-import {Container} from 'reactstrap';
 import './App.css';
 
 function App() {
-  const [wins, setWins] = useState([]);
+  //const [wins, setWins] = useState([]);
 
-  const addWin = (newWin) => setWins((prev) => [...prev, newWin]);
-  const removeWin = (index) => setWins((prev) => prev.filter((_, i) => i !== index));
-  const onEdit = (index, newWin) => setWins((prev) => prev.map((w, i) => i === index ? newWin : w));
-
-  return (    
+  const [wins, setWins] = useState(() => {
+    // Load from localStorage when component first mounts
+    const saved = localStorage.getItem("wins");
+    return saved ? JSON.parse(saved) : [];
+  });
+  return (
+  
     <div className="App">
-      <Header />
-      <main className="main-content">
-        <WinInput onAddWin={addWin} />
-        
-         <WinList wins={wins} onEdit={onEdit} onRemove={removeWin} /> 
+      <Router>
+      <Header /> 
 
-
-      </main>
+        <Routes>
+          <Route path="/" element={<Home wins={wins} setWins={setWins} />} />
+          <Route path="/history" element={<History wins={wins} />} />
+        </Routes>
+      
       <Footer />
-      </div>    
+      </Router>
+    </div>
   );
 }
 

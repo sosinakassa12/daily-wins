@@ -12,7 +12,12 @@
     animation: App-logo-float infinite 3s ease-in-out;
   }
 }
-
+.dw-toggler {
+  background-color: #4dd0e1;
+  border: 2px solid #4dd0e1;
+  color: #4dd0e1; /* accent color */
+  font-size: 1rem;
+}
 .dw-header {
   background-color: #1e2a38; /* dark blue */
   padding: 1.5rem;
@@ -219,4 +224,81 @@
   }
   .dw-footer__top,
   .dw-footer__nav { justify-self: center; }
+}
+
+/* History.css */
+
+.history-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+.history-container h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.history-container input[type="date"] {
+  display: block;
+  margin: 0 auto 1.5rem auto;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.history-container ul {
+  list-style: none;
+  padding: 0;
+}
+
+.history-container li {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  background: #fff;
+  border-left: 4px solid #4dd0e1;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.history-container li:hover {  
+  border-left: 4px solid #1e2a38;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.history-container li strong {
+  color: #1e2a38;
+  margin-right: 0.5rem;
+}
+li.done span {
+  text-decoration: line-through;
+  color: gray;
+}
+
+button {
+  margin: 0 5px;
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  background: #f5f5f5;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button.active {
+  background: #1e2a38;
+  color: white;
+  border-color: #4dd0e1;
+}
+
+li.done {
+  text-decoration: line-through;
+  color: gray;
 }

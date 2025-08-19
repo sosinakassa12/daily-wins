@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function WinList({ wins, onRemove, onEdit }) {
+export default function WinList({ wins, onRemove, onEdit, onToggleDone }) {
   const [editingIndex, setEditingIndex] = useState(null);
   const [editValue, setEditValue] = useState("");
 
@@ -10,13 +10,23 @@ export default function WinList({ wins, onRemove, onEdit }) {
     <ul className="win-list">
       {wins.map((w, i) => (
         <li key={i} className="win-item">
+          <span className="win-text">
+            <strong>{w.date}</strong> 
+          </span>
+          <span className={w.done ? "done" : ""}>
+          <input
+            type="checkbox"
+            checked={w.done}
+            onChange={() => onToggleDone(i)}
+          />
+          </span>
           {editingIndex === i ? (
             <>
               <input
                 value={editValue}
                 onChange={(e) => setEditValue(e.target.value)}
                 onBlur={() => {
-                  onEdit(i, editValue.trim());
+                  onEdit(i, { ...w, text: editValue.trim() })
                   setEditingIndex(null);
                 }}
                 autoFocus
@@ -28,10 +38,10 @@ export default function WinList({ wins, onRemove, onEdit }) {
                 className="win-text"
                 onDoubleClick={() => {
                   setEditingIndex(i);
-                  setEditValue(w);
+                  setEditValue(w.text);
                 }}
               >
-                {w}
+                {w.text}
               </span>
               <button
                 className="remove-win"
