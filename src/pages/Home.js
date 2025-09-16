@@ -1,50 +1,46 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  addWin,
+  removeWin,
+  editWin,
+  toggleDone,
+  selectAllWins
+} from '../features/wins/winsSlice';
 import WinInput from '../components/WinInput';
 import WinList from '../components/WinList';
 
-const Home = ({ wins, setWins }) => {
-  // Load wins from localStorage on first render
-  useEffect(() => {
-    const saved = localStorage.getItem("wins");
-    if (saved) {
-      setWins(JSON.parse(saved));
-    }
-  }, []);
+const Home = () => {
+  const dispatch = useDispatch();
+  const wins = useSelector(selectAllWins);
 
-  // useEffect: Save wins to localStorage whenever it changes
-  useEffect(() => {
-    localStorage.setItem("wins", JSON.stringify(wins));
-  }, [wins]);
-
-  const addWin = (newWin) => {
-    const winObj = {
-      date: new Date().toISOString().split("T")[0], // YYYY-MM-DD
-      text: newWin
-    };
-    setWins((prev) => [...prev, winObj]);
+  const handleAddWin = (newWin) => {
+    dispatch(addWin(newWin));
   };
 
-const removeWin = (index) => setWins((prev) => prev.filter((_, i) => i !== index));
-const onEdit = (index, newWin) => setWins((prev) => prev.map((w, i) => i === index ? newWin : w));
-
-const onToggleDone = (index) => {
-    setWins((prev) =>
-      prev.map((w, i) => i === index ? { ...w, done: !w.done } : w)
-    );
+  const handleRemoveWin = (id) => {
+    dispatch(removeWin(id));
   };
 
+  const handleEditWin = (id, text) => {
+    dispatch(editWin({ id, text }));
+  };
 
-return (
-     <main className="main-content">
-        <WinInput onAddWin={addWin} />        
-        <WinList 
-        wins={wins} 
-        onEdit={onEdit} 
-        onRemove={removeWin} 
-        onToggleDone={onToggleDone}
-        /> 
-      </main>
- )
+  const handleToggleDone = (id) => {
+    dispatch(toggleDone(id));
+  };
 
-}
+  return (
+    <main className="main-content">
+      <WinInput onAddWin={handleAddWin} />
+      <WinList
+        wins={wins}
+        onEdit={handleEditWin}
+        onRemove={handleRemoveWin}
+        onToggleDone={handleToggleDone}
+      />
+    </main>
+  );
+};
+
 export default Home;

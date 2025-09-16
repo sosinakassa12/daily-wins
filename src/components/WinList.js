@@ -1,33 +1,38 @@
 import { useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { selectAllWins, removeWin, editWin, toggleDone } from "../features/wins/winsSlice";
 
-export default function WinList({ wins, onRemove, onEdit, onToggleDone }) {
-  const [editingIndex, setEditingIndex] = useState(null);
+export default function WinList() {
+  const dispatch = useDispatch();
+  const wins = useSelector(selectAllWins);
+
+  const [editingId, setEditingId] = useState(null);
   const [editValue, setEditValue] = useState("");
 
-  if (wins.length === 0) return <p>No wins yet.</p>;
+  if (!wins || wins.length === 0) return <p>No wins yet.</p>;
 
   return (
     <ul className="win-list">
-      {wins.map((w, i) => (
-        <li key={i} className="win-item">
+      {wins.map((w) => (
+        <li key={w.id} className="win-item">
           <span className="win-text">
-            <strong>{w.date}</strong> 
+            <strong>{w.date}</strong>
           </span>
           <span className={w.done ? "done" : ""}>
-          <input
-            type="checkbox"
-            checked={w.done}
-            onChange={() => onToggleDone(i)}
-          />
+            <input
+              type="checkbox"
+              checked={!!w.done}
+              onChange={() => dispatch(toggleDone(w.id))}
+            />
           </span>
-          {editingIndex === i ? (
+          {editingId === w.id ? (
             <>
               <input
                 value={editValue}
                 onChange={(e) => setEditValue(e.target.value)}
                 onBlur={() => {
-                  onEdit(i, { ...w, text: editValue.trim() })
-                  setEditingIndex(null);
+                  dispatch(editWin({ id: w.id, text: editValue.trim() }));
+                  setEditingId(null);
                 }}
                 autoFocus
               />
@@ -37,7 +42,7 @@ export default function WinList({ wins, onRemove, onEdit, onToggleDone }) {
               <span
                 className="win-text"
                 onDoubleClick={() => {
-                  setEditingIndex(i);
+                  setEditingId(w.id);
                   setEditValue(w.text);
                 }}
               >
@@ -45,7 +50,7 @@ export default function WinList({ wins, onRemove, onEdit, onToggleDone }) {
               </span>
               <button
                 className="remove-win"
-                onClick={() => onRemove(i)}
+                onClick={() => dispatch(removeWin(w.id))}
               >
                 ❌
               </button>

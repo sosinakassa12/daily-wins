@@ -302,3 +302,63 @@ li.done {
   text-decoration: line-through;
   color: gray;
 }
+
+/* Container for collapsed nav */
+.navbar-nav {
+  display: flex;
+  gap: 1rem; /* spacing between links */
+  align-items: center;
+}
+
+/* Base link styling */
+.nav-link {
+  color: #f8f9fa; /* light text */
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+
+/* Hover effect */
+.nav-link:hover {
+  color: #4dd0e1; /* accent color */
+  transform: scale(1.05);
+  text-decoration: none;
+}
+
+/* Active link style */
+.nav-link.active {
+  color: #4dd0e1;
+  border-bottom: 2px solid #4dd0e1;
+}
+
+/* Make icons stand out */
+.nav-link i {
+  margin-right: 5px;
+  color: #4dd0e1;
+}
+
+/* Style the toggle button background and border */
+.navbar-toggler {
+  border: none; /* remove the default border */
+  background-color: transparent;
+  padding: 0.5rem;
+  outline: none;
+}
+
+/* Custom class if you want to apply only to your app’s toggler */
+.dw-toggler {
+  border-radius: 8px;
+  background-color: #4dd0e1; /* soft orange, matches your theme */
+}
+
+.dw-toggler:hover {
+  background-color: #4dd0e1; /* darker orange on hover */
+}
+
+
+
+/* Optional: change color when toggler is active */
+.navbar-toggler:focus .navbar-toggler-icon,
+.navbar-toggler:active .navbar-toggler-icon {
+  filter: brightness(0.8);
+}
+

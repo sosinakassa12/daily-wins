@@ -11,12 +11,9 @@ const Footer = () => {
                 <a href="#top" className="dw-footer__top" title="Back to top">↑ Back to top</a>
 
                 <p className="dw-footer__text">
-                <span className="dw-mark">Daily Wins</span> · {year}
+                <span className="dw-mark">Daily Wins By Sosi</span> · {year}
                 </p>
-
-                {/* Add real links later */}
                 <nav className="dw-footer__nav" aria-label="Footer links">
-                <a href="#projects">Projects</a>
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
                 </nav>
